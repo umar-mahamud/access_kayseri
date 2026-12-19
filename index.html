@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessKayseri | Accessible Navigation</title>
+
+    <link rel="stylesheet" href="style.css?v=20261218-map-fix-v52">
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="#navigation" aria-label="AccessKayseri">Access<span>Kayseri</span></a>
+        <div class="language-control">
+            <label for="languageSelect" id="languageSelectLabel" data-i18n="languageLabel">Language</label>
+            <select id="languageSelect" aria-labelledby="languageSelectLabel">
+                <option value="tr" data-i18n="languageTurkish">Türkçe</option>
+                <option value="en" selected data-i18n="languageEnglish">English</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="app-shell" id="navigation">
+        <h1 class="page-title" data-i18n="pageHeading">Accessible walking navigation</h1>
+
+        <section class="planner-card" aria-labelledby="plannerHeading">
+            <h2 id="plannerHeading" data-i18n="plannerHeading">Plan your route</h2>
+            <div class="planner-controls">
+                <div class="starting-field">
+                    <label for="startingPoint" data-i18n="startingPointLabel">Starting point</label>
+                    <select id="startingPoint" aria-describedby="startingPointHelp">
+                        <option value="campus" data-destination="campus">AGÜ Sümer Campus</option>
+                        <option value="studentVillage" data-destination="studentVillage">AGÜ Student Village</option>
+                        <option value="cumhuriyet" data-destination="cumhuriyet">Cumhuriyet Square</option>
+                        <option value="hospital" data-destination="hospital">Kayseri City Hospital</option>
+                        <option value="forum" data-destination="forum">Forum Kayseri</option>
+                        <option value="currentLocation" data-i18n="currentLocationOption" selected>My Current Location</option>
+                    </select>
+                    <span id="startingPointHelp" class="visually-hidden" data-i18n="startingPointHelp">Choose a project location or use your current GPS location.</span>
+                </div>
+                <div class="destination-field">
+                    <label for="destination" data-i18n="chooseDestination">Choose your destination</label>
+                    <select id="destination">
+                        <option value="" data-i18n="selectLocation">Select a location</option>
+                        <option value="campus" data-destination="campus">AGÜ Sümer Campus</option>
+                        <option value="studentVillage" data-destination="studentVillage">AGÜ Student Village</option>
+                        <option value="cumhuriyet" data-destination="cumhuriyet">Cumhuriyet Square</option>
+                        <option value="hospital" data-destination="hospital">Kayseri City Hospital</option>
+                        <option value="forum" data-destination="forum">Forum Kayseri</option>
+                    </select>
+                </div>
+                <button id="locationButton" class="button button-secondary" type="button" data-i18n="findLocation">Find My Location</button>
+                <button id="routeButton" class="button" type="button" data-i18n="showRoute">Show Route</button>
+            </div>
+        </section>
+
+        <section class="voice-panel" aria-labelledby="voicePanelHeading">
+            <div class="voice-panel-heading">
+                <div>
+                    <h2 id="voicePanelHeading" data-i18n="voiceNavigationHeading">Voice navigation</h2>
+                    <p id="voiceAssistantHelp" class="voice-help" aria-live="polite" data-i18n="voiceAssistantHelp">Tap anywhere on the screen, then speak one command. The microphone stops automatically afterward.</p>
+                </div>
+                <button id="voiceAssistantButton" class="button microphone-button mic-only" type="button"
+                        aria-label="Start voice command. Activate to control navigation using your voice."
+                        aria-pressed="false" aria-describedby="voiceAssistantHelp">
+                    <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 5.92V21h2v-4.08A7 7 0 0 0 19 11h-2z"/>
+                    </svg>
+                    <span class="visually-hidden" data-i18n="voiceAssistantButton">Voice Assistant</span>
+                </button>
+            </div>
+
+            <label class="tap-toggle" for="tapToTalkToggle">
+                <input type="checkbox" id="tapToTalkToggle" checked>
+                <span data-i18n="tapToTalkLabel">Tap anywhere on the screen to talk</span>
+            </label>
+
+            <details class="voice-tutorial">
+                <summary data-i18n="tutorialHeading">How to use voice commands</summary>
+                <p data-i18n="tutorialDescription">Tap anywhere on the screen, listen to the introduction, then speak. Tap the screen again for each new command. It does not listen continuously.</p>
+                <ul id="voiceTutorialExamples"></ul>
+                <button id="playTutorialButton" class="button button-text" type="button" data-i18n="playTutorial">Play tutorial aloud</button>
+            </details>
+
+            <div id="instruction" class="instruction-box" aria-live="polite">
+                <span data-i18n="initialInstruction">Choose a destination and start navigation for spoken walking directions.</span>
+            </div>
+            <div class="navigation-buttons">
+                <button id="startButton" class="button" type="button" data-i18n="startNavigation">Start Navigation</button>
+                <button id="repeatButton" class="button button-secondary" type="button" disabled data-i18n="repeat">Repeat</button>
+                <button id="nextButton" class="button button-secondary" type="button" disabled data-i18n="nextStep">Next Step</button>
+                <button id="stopButton" class="button button-danger" type="button" disabled data-i18n="stop">Stop</button>
+            </div>
+            <p id="progress" class="progress-text" data-i18n="noActiveNavigation">No active navigation</p>
+            <div id="exactLocationReadout" class="location-readout" aria-live="polite"></div>
+            <ol id="stepByStepList" class="step-by-step-list" aria-label="Step-by-step directions"></ol>
+        </section>
+
+        <p id="status" class="status-message" role="status" aria-live="polite" data-i18n="statusSelectDestination">Select a destination to get started.</p>
+
+        <section id="accessibleRouteComparison" class="accessible-route-comparison"
+                 aria-labelledby="accessibleRouteHeading" hidden>
+            <h2 id="accessibleRouteHeading" data-i18n="routeComparisonHeading">Accessible Route Comparison</h2>
+            <p id="accessibleRouteSummary" role="status" aria-live="polite"></p>
+            <div id="accessibleRouteResults" role="radiogroup" aria-label="Pedestrian route alternatives" data-i18n-aria="routeAlternatives"></div>
+        </section>
+
+        <div id="map" role="region" aria-label="Map of Kayseri" data-i18n-aria="mapLabel" tabindex="0"></div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js?v=20261218-map-fix-v52"></script>
+</body>
+</html>
+
